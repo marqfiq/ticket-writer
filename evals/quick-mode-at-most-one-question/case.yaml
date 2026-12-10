@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: quick-mode-at-most-one-question
+expected_outcome: |
+  The agent uses quick mode: one question at most, a short ticket, and assumptions listed so a reviewer can see them.

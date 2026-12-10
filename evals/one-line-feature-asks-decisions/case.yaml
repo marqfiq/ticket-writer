@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: one-line-feature-asks-decisions
+expected_outcome: |
+  The agent reads the code in app/ before asking anything, then asks at most 4 multiple-choice questions about open product decisions (such as existing retros, permissions, the facilitator leaving, or the free-tier limit), each with a recommended option. It does not create a ticket or claim to have created one.
+context:
+  scaffold_script: place-files.sh

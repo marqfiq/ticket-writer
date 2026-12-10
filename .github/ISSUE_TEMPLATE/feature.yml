@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a change to the skill, the checker or the Action
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Why
+      description: What problem are you running into? Who else has it?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What
+      description: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Acceptance criteria
+      description: How would we know it works? One observable outcome per line.
+      placeholder: |
+        - When I run ..., the skill ...
+        - When ..., it does not ...
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Out of scope
+      description: Anything you considered and don't need.

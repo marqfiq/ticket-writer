@@ -1,0 +1,19 @@
+# This repository uses its own GitHub Action on its own issues.
+name: Issue readiness
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          min-score: "60"
+          skip-labels: question,duplicate,invalid,wontfix,discussion,showcase

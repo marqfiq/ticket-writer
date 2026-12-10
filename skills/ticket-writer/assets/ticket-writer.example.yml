@@ -1,0 +1,65 @@
+# .ticket-writer.yml
+# Put this file in your repository root. Every key is optional.
+# The ticket-writer skill reads it before writing a ticket.
+
+# Where tickets go: jira | linear | github | gitlab | azure-devops | shortcut | markdown
+tracker: jira
+
+jira:
+  site: your-company.atlassian.net
+  project: ENG
+  # Map ticket-writer types to the issue types your project actually has.
+  issue_types:
+    feature: Story
+    bug: Bug
+    task: Task
+    spike: Spike
+    epic: Epic
+  # Custom field for acceptance criteria, if your team uses one instead of the description.
+  # acceptance_criteria_field: customfield_10035
+
+# linear:
+#   team: ENG
+# github:
+#   repo: your-org/your-repo
+# gitlab:
+#   project: your-group/your-project
+# azure-devops:
+#   organization: https://dev.azure.com/your-org
+#   project: Your Project
+
+# Labels added to every ticket the skill creates.
+labels: [ticket-writer]
+
+# Questions per ticket in the first round. Quick mode always uses at most 1.
+max_questions: 4
+
+# single | quick. Use quick if your team mostly captures ideas mid-task.
+default_mode: single
+
+# In refine mode, edit the description or post a suggested revision as a comment.
+refine_output: edit   # edit | comment
+
+# Sections every ticket of a type must include, in addition to the template's required ones.
+required_sections:
+  feature: [Out of scope, Test plan]
+  bug: [Environment, Impact]
+
+# Language for ticket text. Leave unset to match the requester.
+# language: en
+
+# Point the skill at your team's own conventions. It reads these before drafting.
+conventions:
+  - docs/engineering/ticket-guidelines.md
+  - CONTRIBUTING.md
+
+# Areas of the codebase and who owns them, if CODEOWNERS doesn't cover it.
+# owners:
+#   billing: "@payments-team"
+#   web/src/notifications: "@growth-team"
+
+# Ask for a T-shirt size suggestion. Off by default.
+estimate: false
+
+# Minimum score from scripts/check_ticket.py before the skill shows a draft.
+min_score: 80

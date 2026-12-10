@@ -1,0 +1,27 @@
+{
+  "name": "ticket-writer",
+  "version": "1.0.0",
+  "description": "Turn a rough idea, bug report or meeting notes into a ticket an engineer or coding agent can build without guessing. Investigates the code, asks the few decisions that matter, writes them into the ticket.",
+  "author": {
+    "name": "Mark Fick",
+    "url": "https://markfick.com"
+  },
+  "homepage": "https://github.com/marqfiq/ticket-writer",
+  "repository": "https://github.com/marqfiq/ticket-writer",
+  "license": "MIT",
+  "keywords": [
+    "jira",
+    "linear",
+    "github-issues",
+    "gitlab",
+    "azure-devops",
+    "tickets",
+    "issues",
+    "user-stories",
+    "bug-reports",
+    "acceptance-criteria",
+    "requirements",
+    "backlog",
+    "coding-agents"
+  ]
+}

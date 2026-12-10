@@ -1,0 +1,36 @@
+name: Bug report
+description: The skill, the checker or the Action did something wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: Summary
+      description: What went wrong, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: The prompt you gave, or the ticket you checked. Remove anything private.
+      placeholder: |
+        1. Ran /ticket-writer with "..."
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Actual behavior
+      description: Paste the output. For the checker, `--format json` helps.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Environment
+      description: Agent and version (Claude Code 2.x, Codex, Cursor...), model, tracker, OS.
+    validations:
+      required: true

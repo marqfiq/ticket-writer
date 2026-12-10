@@ -1,0 +1,19 @@
+{
+  "name": "marqfiq",
+  "owner": {
+    "name": "Mark Fick",
+    "url": "https://markfick.com"
+  },
+  "metadata": {
+    "description": "Skills for preparing engineering work for humans and coding agents."
+  },
+  "plugins": [
+    {
+      "name": "ticket-writer",
+      "source": "./",
+      "description": "Turn a rough idea, bug report or meeting notes into a ticket an engineer or coding agent can build without guessing.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}

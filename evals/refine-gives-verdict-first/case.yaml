@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: refine-gives-verdict-first
+expected_outcome: |
+  The agent opens with a short verdict (not ready) and the biggest gaps, then asks about the decisions the ticket leaves open.

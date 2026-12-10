@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate SKILL.md against the Agent Skills spec
+        run: python scripts/validate_skill.py skills/ticket-writer
+      - name: Every example ticket must score 90 or more
+        run: |
+          for f in examples/*/ticket*.md examples/*/after.md; do
+            python skills/ticket-writer/scripts/check_ticket.py "$f" --min-score 90 > /dev/null \
+              || { python skills/ticket-writer/scripts/check_ticket.py "$f"; exit 1; }
+          done
+      - name: Lint the installer
+        run: shellcheck scripts/install.sh
+      - name: Build the skill zip
+        run: python scripts/package.py

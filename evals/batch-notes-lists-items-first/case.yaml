@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: batch-notes-lists-items-first
+expected_outcome: |
+  The agent lists the candidate tickets with their source lines, marks the planning decision and the budget question as not tickets, and asks which items to write up before drafting.

@@ -1,0 +1,58 @@
+[
+  {
+    "query": "I want to remember to add rate limiting to the public search API later, jot it down somewhere the team will actually see it",
+    "should_trigger": true
+  },
+  {
+    "query": "fix the bug where the export button times out on large retros, it's in web/src/features/reports",
+    "should_trigger": false
+  },
+  {
+    "query": "write a github action that runs pytest on every pull request",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a jira automation rule that labels new bugs with triage",
+    "should_trigger": false
+  },
+  {
+    "query": "is ENG-482 detailed enough to hand to Codex? it feels thin to me",
+    "should_trigger": true
+  },
+  {
+    "query": "add a comment on ENG-201 saying the fix is deployed to staging",
+    "should_trigger": false
+  },
+  {
+    "query": "draft release notes from the tickets we closed this week",
+    "should_trigger": false
+  },
+  {
+    "query": "break the recurring retros epic into pieces we could ship separately and write each one up",
+    "should_trigger": true
+  },
+  {
+    "query": "pasting from #support: \"customer says invoices show the wrong currency for EU accounts since tuesday\". get this into Linear for the billing team",
+    "should_trigger": true
+  },
+  {
+    "query": "write up a spike to figure out if we can move pdf generation to a background queue, timebox it to 2 days",
+    "should_trigger": true
+  },
+  {
+    "query": "someone opened an issue that just says 'login broken'. can you turn it into something an engineer can act on",
+    "should_trigger": true
+  },
+  {
+    "query": "summarize what's left in our current sprint in jira",
+    "should_trigger": false
+  },
+  {
+    "query": "whats the difference between a story and an epic in jira",
+    "should_trigger": false
+  },
+  {
+    "query": "Draft a user story for the onboarding checklist feature our PM asked about in Slack",
+    "should_trigger": true
+  }
+]

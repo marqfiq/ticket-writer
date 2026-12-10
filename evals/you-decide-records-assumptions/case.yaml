@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: you-decide-records-assumptions
+expected_outcome: |
+  The agent drafts the ticket without blocking on questions, records each decision as assumed or delegated, and points out the riskiest assumptions (data retention, billing, shared content) in the review.

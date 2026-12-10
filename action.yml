@@ -1,0 +1,67 @@
+name: Ticket Writer Check
+description: Scores new and edited GitHub issues for readiness and comments with the specific gaps, before anyone picks them up.
+author: Mark Fick
+branding:
+  icon: check-square
+  color: green
+
+inputs:
+  github-token:
+    description: "Token used to comment and label. The default workflow token works when the job has `issues: write`."
+    required: false
+    default: ${{ github.token }}
+  min-score:
+    description: Issues scoring below this get a comment and the label.
+    required: false
+    default: "70"
+  comment:
+    description: "When to comment: `below-threshold` (default), `always`, or `never`. An existing comment is always kept up to date."
+    required: false
+    default: below-threshold
+  label:
+    description: Label added to issues below the threshold and removed once they pass. Set to an empty string to disable.
+    required: false
+    default: needs-detail
+  skip-labels:
+    description: Comma-separated labels. Issues carrying any of them are not checked.
+    required: false
+    default: question,duplicate,invalid,wontfix,discussion
+  required-sections:
+    description: Comma-separated section names every issue must include (for example "Acceptance criteria,Test plan").
+    required: false
+    default: ""
+  fail-on-low-score:
+    description: Fail the job when the score is below the threshold.
+    required: false
+    default: "false"
+  footer:
+    description: Show the small "Checked by ticket-writer" footer in comments.
+    required: false
+    default: "true"
+
+outputs:
+  score:
+    description: Readiness score from 0 to 100.
+    value: ${{ steps.check.outputs.score }}
+  verdict:
+    description: "ready, almost, not_ready or blocked"
+    value: ${{ steps.check.outputs.verdict }}
+  type:
+    description: Detected ticket type.
+    value: ${{ steps.check.outputs.type }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_MIN_SCORE: ${{ inputs.min-score }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_LABEL: ${{ inputs.label }}
+        INPUT_SKIP_LABELS: ${{ inputs.skip-labels }}
+        INPUT_REQUIRED_SECTIONS: ${{ inputs.required-sections }}
+        INPUT_FAIL_ON_LOW_SCORE: ${{ inputs.fail-on-low-score }}
+        INPUT_FOOTER: ${{ inputs.footer }}
+      run: python3 "${{ github.action_path }}/action/issue_check.py"

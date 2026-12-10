@@ -1,0 +1,42 @@
+[
+  {
+    "query": "make a jira ticket: add SSO to the admin console",
+    "should_trigger": true
+  },
+  {
+    "query": "assign ENG-77 to priya and move it to In Progress",
+    "should_trigger": false
+  },
+  {
+    "query": "Notes from today's planning call:\n- Priya wants admins to pick a default retro template\n- kill the v1 webhooks\n- dark mode is still on hold\nturn the action items into GH issues",
+    "should_trigger": true
+  },
+  {
+    "query": "write a PR description for my current branch",
+    "should_trigger": false
+  },
+  {
+    "query": "we need to upgrade the postgres client from 14 to 16 before march. create a work item for it in azure devops",
+    "should_trigger": true
+  },
+  {
+    "query": "write a postmortem doc for last night's outage of the payments service",
+    "should_trigger": false
+  },
+  {
+    "query": "ugh the export button on the reports page timed out for Acme again. can you log this so someone picks it up tmrw",
+    "should_trigger": true
+  },
+  {
+    "query": "close KAN-12 and KAN-13, both are done",
+    "should_trigger": false
+  },
+  {
+    "query": "implement KAN-9 for me, the acceptance criteria are in the description",
+    "should_trigger": false
+  },
+  {
+    "query": "can you write acceptance criteria for letting admins set a default retro template? PM wants it before standup",
+    "should_trigger": true
+  }
+]
