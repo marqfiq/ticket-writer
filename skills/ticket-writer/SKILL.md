@@ -3,7 +3,8 @@ name: ticket-writer
 description: >-
   Use this skill whenever the user wants work written down for someone else to build: creating,
   drafting, filing, logging or improving a ticket, issue, user story, bug report, task, spike or epic
-  in Jira, Linear, GitHub Issues, GitLab, Azure DevOps, Shortcut or Markdown. Use it even for one-line
+  in Jira, Linear, GitHub Issues, GitLab, Azure DevOps, Shortcut, a tickets/ folder in the repo, or
+  Markdown. Use it even for one-line
   asks like "make a ticket for X" or "log this bug", and when the user never says "ticket" but wants
   something tracked: a pasted Slack thread, support message, meeting notes or feedback, an idea to
   capture for later, acceptance criteria or a definition of done, splitting an epic, or checking
@@ -46,9 +47,11 @@ Look for settings in two places:
 
 If either exists, read [references/config.md](references/config.md) and follow it. The repo config wins for every key it sets; the user config fills in the rest. Settings can include the tracker, project, labels, required sections, question limits and a link to a team conventions doc.
 
-Pick the tracker in this order: what the user said for this ticket, the config, what tools you actually have (MCP tools or CLIs such as `gh`, `glab`, `jira`, `az`, `linear`), then ask once. If nothing is available, produce Markdown the user can paste.
+Pick the tracker in this order: what the user said for this ticket, the config, what tools you actually have (MCP tools or CLIs such as `gh`, `glab`, `jira`, `az`, `linear`), then ask once. If nothing is available, don't stop: write the full ticket and deliver it as Markdown. A missing tracker never blocks a ticket.
 
-**First run.** If the user asks to set up or configure ticket-writer, follow [references/setup.md](references/setup.md) and stop there. If no config exists and you had to work out or ask where the ticket goes, finish the ticket first, then offer once to save that choice so they aren't asked next time. Setup never delays the ticket the user came for.
+The config can also set `tracker: files`, which saves each ticket as a Markdown file in the repo's `tickets/` folder. See [references/trackers.md](references/trackers.md).
+
+If the user asks to set up or configure ticket-writer, follow [references/setup.md](references/setup.md) and stop there. If they ask how to connect Jira, Linear, GitHub or another tracker, follow [references/connect.md](references/connect.md).
 
 ### Step 1: Capture the request
 
@@ -166,6 +169,22 @@ Follow [references/trackers.md](references/trackers.md) for the tracker you are 
 
 After creation, return the issue key and URL the tracker gave you. If a nonessential field is rejected, retry without it only if that keeps the approved content intact, and tell the user what was dropped. If creation fails, say so plainly and give the user paste-ready Markdown. Never report success without an ID from the tracker.
 
+### Step 9: After the ticket
+
+Do this only when no config file exists (repo or user), and only once per session. In quick mode, keep the offer to one line. Never put it before the ticket.
+
+- **You filed the ticket in a tracker you found or asked about:** offer to save that choice. "Want me to save Jira / ENG as your default so I don't ask next time? (this repo / just for me / no)". On yes, follow [references/setup.md](references/setup.md).
+- **No tracker was reachable, so you gave Markdown:** offer the options in one short message:
+
+  > No tracker is connected here, so this one is Markdown. For next time I can:
+  > 1. Help you connect Jira, Linear or GitHub Issues so I can file tickets directly
+  > 2. Save tickets as files in this repo's `tickets/` folder
+  > 3. Keep giving you Markdown, and stop asking
+
+  Option 1 follows [references/connect.md](references/connect.md). Options 2 and 3 save `tracker: files` or `tracker: markdown` through setup. If they pick option 2, also offer to save the ticket you just wrote into the folder.
+
+If they say no or ignore it, don't bring it up again in this session.
+
 ## Edge cases
 
 - **"You decide" for everything:** use your recommendations, record each as `assumed (delegated)`, and say in the review that the requester delegated them.
@@ -184,5 +203,7 @@ After creation, return the issue key and URL the tracker gave you. If a nonessen
 - [references/modes.md](references/modes.md): quick, batch and refine modes
 - [references/config.md](references/config.md): the `.ticket-writer.yml` schema and where settings live
 - [references/setup.md](references/setup.md): first-run setup and changing settings later
+- [references/connect.md](references/connect.md): helping a user connect Jira, Linear, GitHub, GitLab or Azure DevOps
 - [scripts/check_ticket.py](scripts/check_ticket.py): heuristic readiness checker (Python 3.10+, no dependencies)
 - [scripts/setup_config.py](scripts/setup_config.py): detects the tracker from the repo and installed CLIs, and writes the config file
+- [scripts/local_tickets.py](scripts/local_tickets.py): the `tickets/` folder tracker (new, search, list, set-status)

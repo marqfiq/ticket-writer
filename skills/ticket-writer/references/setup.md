@@ -5,11 +5,7 @@ Setup saves the answers that would otherwise be asked again every session: which
 ## When to run it
 
 - **Asked for directly:** "set up ticket-writer", "configure ticket-writer", "/ticket-writer setup", "change my ticket settings". Run the full flow below, then stop. Don't draft a ticket unless they also asked for one.
-- **First ticket with no config:** neither a repo config nor a user config exists, and you had to work out or ask where the ticket goes. Write the ticket first. After it is created (or after you hand over the Markdown), offer setup in one line, and run it only if they say yes:
-
-  > Want me to save Jira / ENG as your default so I don't ask next time? (this repo / just for me / no)
-
-  Offer once per session. If they say no, don't offer again in this session.
+- **After a first ticket with no config:** Step 9 in SKILL.md makes the offer once per session, after the ticket is delivered. Run setup only if the user says yes.
 - **Never** run setup in quick mode before the ticket. Quick mode exists so the user can get back to work.
 
 ## Where settings live
@@ -43,7 +39,7 @@ If a config already exists, show its current values and ask what they want to ch
 
 Use the same multiple-choice format as ticket questions, with your recommendation first and the reason grounded in what you detected.
 
-1. **Where should tickets go?** Offer the detected options, each with its project or team filled in: "Jira, project ENG (the only project you can see)", "GitHub Issues in acme/web (this repo's remote)", "Just give me Markdown".
+1. **Where should tickets go?** Offer the detected options, each with its project or team filled in: "Jira, project ENG (the only project you can see)", "GitHub Issues in acme/web (this repo's remote)". Always include the options that need no connection: "Save them as files in this repo's `tickets/` folder" (inside a repo) and "Just give me Markdown". If nothing is connected and they want a tracker, add "Connect Jira, Linear or GitHub (I'll walk you through it)" and follow [connect.md](connect.md) before writing the config.
 2. **How much should I ask before writing a ticket?**
    - Up to 4 questions (recommended: the default)
    - Up to 2 questions
@@ -63,6 +59,7 @@ python3 <this-skill-dir>/scripts/setup_config.py write --scope repo \
 ```
 
 - Quick by default means `--set default_mode=quick`.
+- Files in the repo means `--set tracker=files` (add `--set files.dir=docs/tickets` only if they want another folder). Markdown only means `--set tracker=markdown`.
 - For GitHub, set `github.repo=owner/name` only if it differs from the current repo.
 - Jira issue type names, when the project uses non-default ones: `--set jira.issue_types.feature=Story` and so on.
 - The script refuses to overwrite an existing file. Only pass `--force` after the user confirms they want to replace it.

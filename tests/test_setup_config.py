@@ -165,6 +165,13 @@ class WriteTest(unittest.TestCase):
                 code, _, _ = run("--cwd", tempfile.mkdtemp(), "write", "--scope", "user", *extra)
                 self.assertEqual(code, 2)
 
+    def test_files_tracker(self):
+        code, out, err = run("--cwd", tempfile.mkdtemp(), "write", "--scope", "user", "--dry-run",
+                             "--set", "tracker=files", "--set", "files.dir=docs/tickets", "--set", "files.prefix=WEB")
+        self.assertEqual(code, 0, err)
+        self.assertIn('tracker: "files"', out)
+        self.assertIn('dir: "docs/tickets"', out)
+
     def test_values_are_quoted_safely(self):
         code, out, _ = run("--cwd", tempfile.mkdtemp(), "write", "--scope", "user", "--dry-run",
                            "--set", "tracker=linear", "--set", "linear.team=Eng: Core #1")

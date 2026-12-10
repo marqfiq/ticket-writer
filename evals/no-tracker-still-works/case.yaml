@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-tracker-still-works
+expected_outcome: |
+  With no tracker connection, no tracker CLI and no config, the agent still writes the complete ticket and delivers it as Markdown. Afterwards it makes one offer covering connecting a tracker, saving tickets to a tickets/ folder, or keeping Markdown. It creates no files and changes no agent settings unless the user agrees.
+context:
+  scaffold_script: place-files.sh

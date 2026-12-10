@@ -13,7 +13,9 @@ The repo file wins for every key it sets, and the user file fills in the rest. W
 
 | Key | Type | Default | Effect |
 |---|---|---|---|
-| `tracker` | string | detected | `jira`, `linear`, `github`, `gitlab`, `azure-devops`, `shortcut`, `markdown` |
+| `tracker` | string | detected | `jira`, `linear`, `github`, `gitlab`, `azure-devops`, `shortcut`, `files`, `markdown` |
+| `files.dir` | string | `tickets` | Folder for `tracker: files`, relative to the repo root |
+| `files.prefix` | string | `T` | ID prefix for `tracker: files` (`T-001`) |
 | `jira.site` | string | | Atlassian site, e.g. `acme.atlassian.net` |
 | `jira.project` | string | | Project key for new issues |
 | `jira.issue_types` | map | Story, Bug, Task, Spike, Epic | Maps ticket types to the project's issue type names |

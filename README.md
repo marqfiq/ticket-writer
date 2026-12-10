@@ -197,9 +197,18 @@ conventions:
 | GitLab | yes | yes | `glab` CLI |
 | Azure DevOps | yes | yes | `az boards` |
 | Shortcut | yes | yes | Shortcut MCP server or API |
+| `tickets/` folder | yes | yes | Markdown files in your repo, no connection needed |
 | None | | | Paste-ready Markdown |
 
 The skill uses whatever your agent already has access to. It doesn't need its own credentials.
+
+### No tracker? It still works
+
+You never have to connect anything. With no tracker, the skill does all the same work (reading the code, asking the questions, recording decisions) and hands you the finished ticket as Markdown. After that first ticket it offers, once, to:
+
+1. **Help you connect** Jira, Linear, GitHub, GitLab or Azure DevOps. It names the exact command for your agent, and you do the sign-in yourself in the browser.
+2. **Save tickets as files** in a `tickets/` folder in your repo. Each ticket gets an ID like `T-007`, and `tickets/README.md` keeps an index. It works as a tracker for solo developers and small teams, and coding agents can read the folder directly.
+3. **Keep giving you Markdown**, and stop asking.
 
 ## How it's tested
 

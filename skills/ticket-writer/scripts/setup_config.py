@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-TRACKERS = ("jira", "linear", "github", "gitlab", "azure-devops", "shortcut", "markdown")
+TRACKERS = ("jira", "linear", "github", "gitlab", "azure-devops", "shortcut", "files", "markdown")
 REPO_CONFIG_NAMES = (".ticket-writer.yml", ".ticket-writer.yaml", ".github/ticket-writer.yml")
 CLIS = {"gh": "github", "glab": "gitlab", "jira": "jira", "az": "azure-devops", "linear": "linear"}
 
@@ -51,6 +51,7 @@ NESTED = {
     "gitlab": {"project"},
     "azure-devops": {"organization", "project"},
     "shortcut": {"workspace"},
+    "files": {"dir", "prefix"},
 }
 CHOICES = {
     "tracker": TRACKERS,

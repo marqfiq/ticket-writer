@@ -2,7 +2,8 @@
 # Put this file in your repository root. Every key is optional.
 # The ticket-writer skill reads it before writing a ticket.
 
-# Where tickets go: jira | linear | github | gitlab | azure-devops | shortcut | markdown
+# Where tickets go: jira | linear | github | gitlab | azure-devops | shortcut | files | markdown
+# files saves each ticket as Markdown in the repo's tickets/ folder; markdown just prints it.
 tracker: jira
 
 jira:
@@ -27,6 +28,9 @@ jira:
 # azure-devops:
 #   organization: https://dev.azure.com/your-org
 #   project: Your Project
+# files:
+#   dir: tickets
+#   prefix: T
 
 # Labels added to every ticket the skill creates.
 labels: [ticket-writer]

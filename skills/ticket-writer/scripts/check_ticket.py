@@ -682,6 +682,23 @@ def check_required(sc: Scorer, secs: Dict[str, Section], required: Sequence[str]
 def check(body: str, title: Optional[str] = None, ticket_type: Optional[str] = None,
           labels: Sequence[str] = (), required: Sequence[str] = ()) -> Report:
     body = body.replace("\r\n", "\n")
+    # Front matter (tickets saved by local_tickets.py): use its title and type, then drop it.
+    if body.startswith("---\n"):
+        end = body.find("\n---", 4)
+        if end != -1:
+            for line in body[4:end].splitlines():
+                key, sep, value = line.partition(":")
+                value = value.strip()
+                try:
+                    value = json.loads(value)
+                except json.JSONDecodeError:
+                    pass
+                if sep and key.strip() == "title" and not title and isinstance(value, str):
+                    title = value
+                if sep and key.strip() == "type" and not ticket_type and isinstance(value, str) \
+                        and normalize_type(value):
+                    ticket_type = value
+            body = body[end + 4:].lstrip("\n")
     h1, sections = parse_sections(body)
     title = (title or h1 or "").strip() or None
     if title is None:

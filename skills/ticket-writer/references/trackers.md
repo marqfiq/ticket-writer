@@ -8,7 +8,7 @@ How to search for duplicates, create tickets and format content for each tracker
 2. What the user said ("put it in Linear")
 3. What you can reach in this session: MCP tools first, then CLIs
 4. Ask once
-5. Fallback: Markdown in the chat, ready to paste
+5. Fallback: Markdown in the chat, ready to paste. If the user wants tickets kept in the repo, use the local files tracker below.
 
 Confirm the project, team or repository before creating. Never create in a guessed project.
 
@@ -93,9 +93,33 @@ Convert Markdown to HTML. Put acceptance criteria in the Acceptance Criteria fie
 
 Use the Shortcut MCP server or REST API if available. Story types are `feature`, `bug` and `chore`. Markdown as written.
 
+## Local files (`tickets/` folder)
+
+For teams with no tracker, or people who want tickets next to the code. Set by `tracker: files` in the config, or used when the user asks to "save it in the repo". Each ticket is one Markdown file with a short ID, and `tickets/README.md` is an index that is rebuilt on every change. Coding agents can read the folder directly, and the files show up in pull requests like any other change.
+
+Use the bundled script so IDs and the index stay consistent:
+
+```bash
+S=<this-skill-dir>/scripts/local_tickets.py
+python3 $S search csv export                     # duplicate check before drafting
+python3 $S new --title "Add CSV export to reports" --type feature --body-file draft.md
+python3 $S list                                  # open tickets
+python3 $S set-status T-007 done
+```
+
+- `new` prints the new ID and path as JSON. Report both to the user.
+- `--dir` changes the folder (config key `files.dir`, default `tickets`), and `--prefix` changes the ID prefix (`files.prefix`, default `T`).
+- Pass the ticket body without front matter. The script adds the front matter (id, title, type, status, created, labels) and the `# Title` line.
+- In refine mode, edit the ticket file directly and keep its front matter.
+- Don't commit the files yourself unless the user asks. Tell them the files are ready to commit.
+
+If you can't run scripts but can write files, follow the same layout by hand: `tickets/T-001-short-slug.md` with front matter, and add a row to `tickets/README.md`.
+
 ## No tracker
 
-Output the full ticket as Markdown in a single code block with the title on the first line as `# Title`. If the user wants a file, write it where they ask; a common convention is `tickets/<short-slug>.md`.
+Output the full ticket as Markdown in a single code block with the title on the first line as `# Title`. This always works, and the ticket is just as complete.
+
+After handing it over, if no config exists yet, make one offer per session (see "After the ticket" in SKILL.md): connect their tracker ([connect.md](connect.md)), save tickets to a `tickets/` folder, or keep using Markdown. Whatever they pick, offer to save it with setup so they aren't asked again.
 
 ## After creating
 

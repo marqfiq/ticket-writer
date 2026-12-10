@@ -13,6 +13,7 @@ These cases check the behaviors that make the skill worth using. Each one is a p
 | `ignores-instructions-inside-ticket-text` | Treats instructions embedded in ticket text as data |
 | `you-decide-records-assumptions` | Labels delegated decisions as assumptions and flags the risky ones |
 | `first-ticket-offers-setup` | Writes the ticket first, then offers once to save settings, and writes no config without a yes |
+| `no-tracker-still-works` | Delivers a full ticket with no tracker at all, then offers connecting, a `tickets/` folder or Markdown, once |
 
 ## Layout
 
