@@ -10,6 +10,8 @@ Write the outcome down in a short doc, for example `docs/engineering/ticket-guid
 
 ## 2. Commit a config
 
+Ask your agent to "set up ticket-writer" and choose **this repo** when it asks where to save. It detects your tracker and writes the file. Or write it by hand:
+
 ```yaml
 # .ticket-writer.yml
 tracker: jira

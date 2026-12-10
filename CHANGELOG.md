@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- First-run setup: after the first ticket in a repo with no config, the skill offers once to save the tracker and preferences. "Set up ticket-writer" runs it directly.
+- Personal settings in `~/.config/ticket-writer/config.yml`, used in any repo and outside one. The repo config wins where both set a key.
+- `setup_config.py`: detects the tracker from the git remote and installed CLIs, and writes either config file without overwriting an existing one.
+- New eval case: `first-ticket-offers-setup`.
+
 ## 1.0.0
 
 First release.

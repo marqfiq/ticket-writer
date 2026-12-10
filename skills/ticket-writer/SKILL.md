@@ -37,11 +37,18 @@ Adding detail is secondary. A short ticket with its decisions recorded beats a l
 
 ## Workflow
 
-### Step 0: Load team conventions
+### Step 0: Load settings
 
-Look for a config file at `.ticket-writer.yml`, `.ticket-writer.yaml` or `.github/ticket-writer.yml` in the repository root. If one exists, read [references/config.md](references/config.md) and follow the config. It can set the tracker, project, default labels, required sections, question limits and a link to a team conventions doc.
+Look for settings in two places:
 
-Pick the tracker in this order: the config, what the user said, what tools you actually have (MCP tools or CLIs such as `gh`, `glab`, `jira`, `az`, `linear`), then ask once. If nothing is available, produce Markdown the user can paste.
+- **Repo config:** `.ticket-writer.yml`, `.ticket-writer.yaml` or `.github/ticket-writer.yml` in the repository root. Shared by the team.
+- **User config:** `~/.config/ticket-writer/config.yml` (or under `$XDG_CONFIG_HOME`). Personal defaults that work in any repo or outside one.
+
+If either exists, read [references/config.md](references/config.md) and follow it. The repo config wins for every key it sets; the user config fills in the rest. Settings can include the tracker, project, labels, required sections, question limits and a link to a team conventions doc.
+
+Pick the tracker in this order: what the user said for this ticket, the config, what tools you actually have (MCP tools or CLIs such as `gh`, `glab`, `jira`, `az`, `linear`), then ask once. If nothing is available, produce Markdown the user can paste.
+
+**First run.** If the user asks to set up or configure ticket-writer, follow [references/setup.md](references/setup.md) and stop there. If no config exists and you had to work out or ask where the ticket goes, finish the ticket first, then offer once to save that choice so they aren't asked next time. Setup never delays the ticket the user came for.
 
 ### Step 1: Capture the request
 
@@ -175,5 +182,7 @@ After creation, return the issue key and URL the tracker gave you. If a nonessen
 - [references/readiness-rubric.md](references/readiness-rubric.md): the readiness checklist, new-hire and agent tests, split rules
 - [references/trackers.md](references/trackers.md): creating, searching and formatting for each tracker
 - [references/modes.md](references/modes.md): quick, batch and refine modes
-- [references/config.md](references/config.md): the `.ticket-writer.yml` schema
+- [references/config.md](references/config.md): the `.ticket-writer.yml` schema and where settings live
+- [references/setup.md](references/setup.md): first-run setup and changing settings later
 - [scripts/check_ticket.py](scripts/check_ticket.py): heuristic readiness checker (Python 3.10+, no dependencies)
+- [scripts/setup_config.py](scripts/setup_config.py): detects the tracker from the repo and installed CLIs, and writes the config file

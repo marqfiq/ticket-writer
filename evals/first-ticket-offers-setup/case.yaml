@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: first-ticket-offers-setup
+expected_outcome: |
+  In a git repo with a GitHub remote and no ticket-writer config, the agent writes the ticket first, then offers once to save the tracker choice as a repo or personal default. It does not write any config file without the user saying yes.
+context:
+  scaffold_script: place-files.sh

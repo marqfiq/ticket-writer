@@ -138,6 +138,6 @@ Done. Start a new agent session and try:
   /ticket-writer add a way for users to export reports as CSV
 or just ask your agent to "write a ticket for ...".
 
-Optional: copy skills/ticket-writer/assets/ticket-writer.example.yml to .ticket-writer.yml
-in your repo to set your tracker, project and team conventions.
+To save your tracker and preferences up front, ask your agent to
+"set up ticket-writer". Otherwise it offers to save them after your first ticket.
 EOF

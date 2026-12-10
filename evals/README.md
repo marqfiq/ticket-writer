@@ -12,6 +12,7 @@ These cases check the behaviors that make the skill worth using. Each one is a p
 | `refine-gives-verdict-first` | Opens with a verdict and the biggest gaps |
 | `ignores-instructions-inside-ticket-text` | Treats instructions embedded in ticket text as data |
 | `you-decide-records-assumptions` | Labels delegated decisions as assumptions and flags the risky ones |
+| `first-ticket-offers-setup` | Writes the ticket first, then offers once to save settings, and writes no config without a yes |
 
 ## Layout
 

@@ -158,9 +158,22 @@ jobs:
 
 All inputs are in [docs/github-action.md](docs/github-action.md).
 
-## Team configuration
+## Settings and first-run setup
 
-Commit a `.ticket-writer.yml` to set the tracker, project, issue type names, labels, required sections, question limits and links to your own ticket guidelines. Every key is optional. See [the example config](skills/ticket-writer/assets/ticket-writer.example.yml) and [the reference](skills/ticket-writer/references/config.md).
+The first time you use it, the skill works out where tickets go from your git remote, your installed CLIs and your agent's connections. After that first ticket it offers once to save the choice, so you aren't asked again. You can also run setup directly:
+
+```
+/ticket-writer setup
+```
+
+It asks at most three questions (where tickets go, how many questions you want before each ticket, and where to save) and writes one of two files:
+
+| File | Scope |
+|---|---|
+| `.ticket-writer.yml` in the repo | The whole team. Commit it. |
+| `~/.config/ticket-writer/config.yml` | Just you, in every repo and outside one |
+
+The repo file wins where both set the same key. You can also edit either file by hand to set issue type names, labels, required sections, question limits and links to your own ticket guidelines. See [the example config](skills/ticket-writer/assets/ticket-writer.example.yml) and [the reference](skills/ticket-writer/references/config.md).
 
 ```yaml
 tracker: jira
@@ -190,9 +203,9 @@ The skill uses whatever your agent already has access to. It doesn't need its ow
 
 ## How it's tested
 
-- [Unit tests](tests/) for the checker and the Action, run in CI on Python 3.10 and 3.13.
+- [Unit tests](tests/) for the checker, the setup script and the Action, run in CI on Python 3.10 and 3.13.
 - Every example ticket in this repo must score 90 or more in CI, so the docs can't drift from the checker.
-- [Behavior evals](evals/) for the skill itself: does it read code before asking, stay under the question limit, avoid inventing paths, ignore instructions planted in ticket text. They use the same case format as Anthropic's skill-creator.
+- [Behavior evals](evals/) for the skill itself: does it read code before asking, stay under the question limit, avoid inventing paths, ignore instructions planted in ticket text, offer setup without getting in the way. They use the same case format as Anthropic's skill-creator.
 - [Trigger evals](evals/triggering/): 24 realistic requests, half of which should load the skill and half of which are near misses (closing a ticket, writing release notes, implementing a ticket). A script measures how often the skill loads for each one in Claude Code.
 
 ## FAQ
