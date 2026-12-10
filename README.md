@@ -115,7 +115,7 @@ Full examples, each with the conversation that produced it:
 
 ## Readiness checker
 
-`check_ticket.py` scores any ticket in Markdown and lists concrete gaps. Python 3.9+, no dependencies. The skill runs it on its own drafts, and you can run it on anything.
+`check_ticket.py` scores any ticket in Markdown and lists concrete gaps. Python 3.10+, no dependencies. The skill runs it on its own drafts, and you can run it on anything.
 
 ```bash
 python3 skills/ticket-writer/scripts/check_ticket.py ticket.md
@@ -190,7 +190,7 @@ The skill uses whatever your agent already has access to. It doesn't need its ow
 
 ## How it's tested
 
-- [Unit tests](tests/) for the checker and the Action, run in CI on Python 3.9 and 3.13.
+- [Unit tests](tests/) for the checker and the Action, run in CI on Python 3.10 and 3.13.
 - Every example ticket in this repo must score 90 or more in CI, so the docs can't drift from the checker.
 - [Behavior evals](evals/) for the skill itself: does it read code before asking, stay under the question limit, avoid inventing paths, ignore instructions planted in ticket text. They use the same case format as Anthropic's skill-creator.
 - [Trigger evals](evals/triggering/): 24 realistic requests, half of which should load the skill and half of which are near misses (closing a ticket, writing release notes, implementing a ticket). A script measures how often the skill loads for each one in Claude Code.

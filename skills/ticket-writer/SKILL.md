@@ -176,4 +176,4 @@ After creation, return the issue key and URL the tracker gave you. If a nonessen
 - [references/trackers.md](references/trackers.md): creating, searching and formatting for each tracker
 - [references/modes.md](references/modes.md): quick, batch and refine modes
 - [references/config.md](references/config.md): the `.ticket-writer.yml` schema
-- [scripts/check_ticket.py](scripts/check_ticket.py): heuristic readiness checker (Python 3.9+, no dependencies)
+- [scripts/check_ticket.py](scripts/check_ticket.py): heuristic readiness checker (Python 3.10+, no dependencies)

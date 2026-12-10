@@ -7,7 +7,7 @@ with Markdown-style headings) and lists concrete gaps: missing acceptance
 criteria, vague language, unfilled placeholders, bugs without reproduction
 steps, spikes without a timebox, and so on.
 
-No dependencies. Python 3.9+.
+No dependencies. Python 3.10+.
 
 Usage:
     python3 check_ticket.py ticket.md

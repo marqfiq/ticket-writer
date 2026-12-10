@@ -21,7 +21,7 @@ If you can, turn it into an eval case under `evals/` (see [evals/README.md](eval
 
 ## Changing the checker or the Action
 
-- No third-party dependencies. Python 3.9+ standard library only, so it runs anywhere the skill does.
+- No third-party dependencies. Python 3.10+ standard library only, so it runs anywhere the skill does.
 - Add tests in `tests/`. Run them with `python3 -m unittest discover -s tests`.
 - Every example ticket must still score 90 or more. CI enforces this.
 
